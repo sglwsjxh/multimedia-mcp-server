@@ -1,0 +1,54 @@
+name: publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  test-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg imagemagick sox
+
+      - name: Install project
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check src/ tests/
+
+      - name: Test
+        run: pytest -v
+
+      - name: Verify server starts and registers all tools
+        run: |
+          python -c "
+          from multimedia_mcp_server.server import mcp
+          tools = mcp._tool_manager.list_tools()
+          names = [t.name for t in tools]
+          assert len(names) == 36, f'Expected 36 tools, got {len(names)}'
+          assert 'get_media_info' in names
+          assert 'convert_image' in names
+          assert 'negate_image' in names
+          assert 'get_audio_info' in names
+          print(f'{len(names)} tools verified OK')
+          "
+
+      - name: Build
+        run: python -m build
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        if: startsWith(github.ref, 'refs/tags/v')
