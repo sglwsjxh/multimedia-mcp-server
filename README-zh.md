@@ -97,11 +97,6 @@ python -m multimedia_mcp_server
 | `apply_effect` | 应用音频效果：fade / reverse / repeat / phaser / chorus / reverb / vol / norm |
 | `spectrogram_audio` | 生成频谱图 PNG |
 
-## Windows 注意事项
-
-ImageMagick 同时提供了 `magick` 和 `convert` 两个命令。Windows 自带的 `convert.exe` 是文件系统转换工具，会与 ImageMagick 冲突，因此服务端统一使用 `magick`
-
-确保 FFmpeg、ImageMagick、SoX 都在 PATH 中。在命令行用 `where ffmpeg`、`where magick`、`where sox` 检查各工具是否可用
 ## 许可证
 
 MIT License

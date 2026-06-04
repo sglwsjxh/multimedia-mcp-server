@@ -84,12 +84,6 @@ Add this entry to your MCP config:
 - `apply_effect` -- named effects: fade, reverse, repeat, phaser, chorus, reverb, vol, norm
 - `spectrogram_audio` -- generate spectrogram PNG image
 
-## Windows note
-
-ImageMagick ships both `magick` and `convert` commands. On Windows the `convert` command conflicts with the filesystem utility `convert.exe`, so the server uses `magick` explicitly. You need ImageMagick installed with the "Install legacy utilities" option or simply use `magick` on its own
-
-Make sure FFmpeg, ImageMagick, and SoX are all on your PATH. On Windows, `where ffmpeg`, `where magick`, and `where sox` will tell you if each is available
-
 ## License
 
 MIT License
